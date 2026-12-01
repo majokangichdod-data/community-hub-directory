@@ -1,179 +1,147 @@
 
 import 'dart:async';
 
-// 1. Create a Listing class
+// Step 1: Create the Listing class
 class Listing {
-  final String name;
-  final String category;
-  final String location;
-  final String phone;
-  final String? description;
+  String name;
+  String category;
+  String location;
+  String? phone;
+  String? website;
+  String? email;
 
   Listing({
     required this.name,
     required this.category,
     required this.location,
-    required this.phone,
-    this.description,
+    this.phone,
+    this.website,
+    this.email,
   });
-
-  // Convert a listing into a Map
-  Map<String, dynamic> toMap() {
-    return {
-      'name': name,
-      'category': category,
-      'location': location,
-      'phone': phone,
-      'description': description,
-    };
-  }
 
   void display() {
     print('Business: $name');
     print('Category: $category');
     print('Location: $location');
-    print('Phone: $phone');
-    print('Description: ${description ?? 'Not available'}');
-    print('------------------------------');
+    print('Phone: ${phone ?? 'Not available'}');
+    print('Website: ${website ?? 'Not available'}');
+    print('Email: ${email ?? 'Not available'}');
+    print('--------------------------');
   }
 }
 
-// 2. Create sample business listings
-final List<Listing> sampleListings = [
+// Step 2: Create business listings
+List<Listing> listings = [
+  Listing(
+    name: 'Nora Angich Boutique',
+    category: 'Fashion',
+    location: 'Kakuma',
+    phone: '0712345678',
+    website: 'www.noraangich.com',
+    email: 'info@noraangich.com',
+  ),
   Listing(
     name: 'Ekai Fish Market',
     category: 'Food',
     location: 'Kalokol',
-    phone: '0712345678',
-    description: 'Fresh tilapia and fish products.',
-  ),
-  Listing(
-    name: 'Nora Angich Boutique',
-    category: 'Fashion',
-    location: 'Lodwar',
     phone: '0723456789',
-    description: 'Clothes, shoes and accessories.',
   ),
   Listing(
     name: 'Community Health Centre',
-    category: 'Healthcare',
+    category: 'Health',
     location: 'Kakuma',
     phone: '0734567890',
-    description: 'Community health services.',
+    email: 'health@example.com',
   ),
   Listing(
-    name: 'Lodwar Digital Services',
-    category: 'Technology',
+    name: 'Kakuma Learning Centre',
+    category: 'Education',
+    location: 'Kakuma',
+    website: 'www.learning.example',
+  ),
+  Listing(
+    name: 'Lodwar Fresh Foods',
+    category: 'Food',
     location: 'Lodwar',
     phone: '0745678901',
-    description: 'Computer and internet services.',
-  ),
-  Listing(
-    name: 'Kalokol Grocery Shop',
-    category: 'Food',
-    location: 'Kalokol',
-    phone: '0756789012',
   ),
 ];
 
-// 3. Simulate loading data from an external source
-Future<List<Listing>> loadListings() async {
-  print('Loading community business listings...');
+// Step 3: Generate a report using a loop
+void generateReport() {
+  print('\n===== COMMUNITY BUSINESS DIRECTORY =====');
 
-  await Future.delayed(const Duration(seconds: 2));
-
-  print('Business data loaded successfully!\n');
-
-  return sampleListings;
-}
-
-// 4. Display all listings
-void displayListings(List<Listing> listings) {
   for (var listing in listings) {
     listing.display();
   }
-}
-
-// 5. Search listings by business name
-List<Listing> searchListings(
-    List<Listing> listings, String searchTerm) {
-  return listings.where((listing) {
-    return listing.name.toLowerCase().contains(
-          searchTerm.toLowerCase(),
-        );
-  }).toList();
-}
-
-// 6. Filter listings by category
-List<Listing> filterByCategory(
-    List<Listing> listings, String category) {
-  return listings.where((listing) {
-    return listing.category.toLowerCase() ==
-        category.toLowerCase();
-  }).toList();
-}
-
-// 7. Sort listings alphabetically
-void sortListings(List<Listing> listings) {
-  listings.sort((a, b) => a.name.compareTo(b.name));
-}
-
-// 8. Generate reports using Maps and loops
-void generateReports(List<Listing> listings) {
-  print('\n===== COMMUNITY HUB REPORT =====');
 
   print('Total businesses: ${listings.length}');
-
-  Map<String, int> categoryCounts = {};
-
-  for (var listing in listings) {
-    categoryCounts[listing.category] =
-        (categoryCounts[listing.category] ?? 0) + 1;
-  }
-
-  print('\nBusinesses by category:');
-
-  categoryCounts.forEach((category, count) {
-    print('$category: $count');
-  });
-
-  print('================================');
 }
 
-// 9. Main program
-Future<void> main() async {
-  print('================================');
-  print('  COMMUNITY HUB DIRECTORY');
-  print('================================\n');
+// Step 4: Filter businesses by category
+void filterByCategory(String category) {
+  print('\n===== FILTER: $category =====');
 
-  // Load business data
-  List<Listing> listings = await loadListings();
+  for (var listing in listings) {
+    if (listing.category.toLowerCase() ==
+        category.toLowerCase()) {
+      listing.display();
+    }
+  }
+}
 
-  // Display all businesses
-  print('===== ALL BUSINESS LISTINGS =====');
-  displayListings(listings);
-
-  // Search for a business
+// Step 5: Search businesses by name
+void searchBusiness(String name) {
   print('\n===== SEARCH RESULTS =====');
-  var searchResults = searchListings(listings, 'Lodwar');
-  displayListings(searchResults);
 
-  // Filter businesses by category
-  print('\n===== FOOD BUSINESSES =====');
-  var foodBusinesses = filterByCategory(listings, 'Food');
-  displayListings(foodBusinesses);
+  bool found = false;
 
-  // Sort businesses alphabetically
-  print('\n===== SORTED BUSINESS LISTINGS =====');
-  sortListings(listings);
-  displayListings(listings);
+  for (var listing in listings) {
+    if (listing.name.toLowerCase().contains(
+        name.toLowerCase())) {
+      listing.display();
+      found = true;
+    }
+  }
 
-  // Generate business reports
-  generateReports(listings);
+  if (!found) {
+    print('No business found.');
+  }
+}
 
-  // Demonstrate Map conversion
-  print('\n===== LISTING AS A MAP =====');
-  print(listings.first.toMap());
+// Step 6: Sort businesses alphabetically
+void sortListings() {
+  listings.sort(
+    (a, b) => a.name.compareTo(b.name),
+  );
 
-  print('\nCommunity Hub Directory completed successfully!');
+  print('\n===== SORTED BUSINESSES =====');
+
+  for (var listing in listings) {
+    print(listing.name);
+  }
+}
+
+// Step 7: Simulate loading data using Future
+Future<void> loadData() async {
+  print('\nLoading community business directory...');
+
+  await Future.delayed(Duration(seconds: 2));
+
+  print('Success! Business directory loaded.');
+}
+
+// Step 8: Main program
+Future<void> main() async {
+  await loadData();
+
+  generateReport();
+
+  filterByCategory('Food');
+
+  searchBusiness('Nora');
+
+  sortListings();
+
+  print('\n===== DIRECTORY COMPLETE =====');
 }
