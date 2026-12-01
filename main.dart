@@ -1,4 +1,154 @@
 
+import '../lib/listing.dart';
+import 'dart:async';
+
+// Sample community business listings
+final List<Listing> listings = [
+  Listing(
+    id: 1,
+    name: 'Ekai Fish Market',
+    category: 'Food',
+    location: 'Kalokol',
+    phone: '0712345678',
+  ),
+  Listing(
+    id: 2,
+    name: 'Margaret Fashion Shop',
+    category: 'Clothing',
+    location: 'Kakuma',
+    phone: '0723456789',
+  ),
+  Listing(
+    id: 3,
+    name: 'Community Health Centre',
+    category: 'Health',
+    location: 'Lodwar',
+  ),
+  Listing(
+    id: 4,
+    name: 'Dod Electronics',
+    category: 'Electronics',
+    location: 'Garissa',
+    phone: '0734567890',
+  ),
+  Listing(
+    id: 5,
+    name: 'Kakuma Grocery Store',
+    category: 'Food',
+    location: 'Kakuma',
+    phone: '0745678901',
+  ),
+];
+
+// 1. Display all listings
+void displayListings(List<Listing> items) {
+  for (var listing in items) {
+    listing.display();
+  }
+}
+
+// 2. Generate a report
+void generateReport(List<Listing> items) {
+  print('\n===== BUSINESS REPORT =====');
+  print('Total businesses: ${items.length}');
+
+  Map<String, int> categories = {};
+
+  for (var listing in items) {
+    categories[listing.category] =
+        (categories[listing.category] ?? 0) + 1;
+  }
+
+  print('Businesses by category:');
+
+  categories.forEach((category, count) {
+    print('$category: $count');
+  });
+}
+
+// 3. Filter listings by category
+List<Listing> filterByCategory(
+    List<Listing> items, String category) {
+  return items
+      .where((listing) =>
+          listing.category.toLowerCase() ==
+          category.toLowerCase())
+      .toList();
+}
+
+// 4. Search for a business
+Listing? searchListing(
+    List<Listing> items, String name) {
+  for (var listing in items) {
+    if (listing.name.toLowerCase().contains(
+        name.toLowerCase())) {
+      return listing;
+    }
+  }
+  return null;
+}
+
+// 5. Sort listings alphabetically
+List<Listing> sortListings(List<Listing> items) {
+  var sorted = List<Listing>.from(items);
+
+  sorted.sort((a, b) =>
+      a.name.compareTo(b.name));
+
+  return sorted;
+}
+
+// 6. Simulate loading data asynchronously
+Future<List<Listing>> loadListings() async {
+  print('\nLoading business listings...');
+
+  await Future.delayed(
+      Duration(seconds: 2));
+
+  print('Data loaded successfully!');
+
+  return listings;
+}
+
+// Main program
+Future<void> main() async {
+  print('===== COMMUNITY HUB DIRECTORY =====');
+
+  // Display all businesses
+  print('\nALL BUSINESS LISTINGS');
+  displayListings(listings);
+
+  // Generate report
+  generateReport(listings);
+
+  // Filter businesses
+  print('\nFOOD BUSINESSES');
+  var foodBusinesses =
+      filterByCategory(listings, 'Food');
+  displayListings(foodBusinesses);
+
+  // Search for a business
+  print('\nSEARCH RESULTS');
+  var result = searchListing(listings, 'Ekai');
+
+  if (result != null) {
+    result.display();
+  } else {
+    print('Business not found.');
+  }
+
+  // Sort businesses
+  print('\nSORTED BUSINESS LIST');
+  var sorted = sortListings(listings);
+  displayListings(sorted);
+
+  // Load data using Future
+  print('\nASYNC DATA LOADING');
+  var loadedListings = await loadListings();
+
+  print('Loaded ${loadedListings.length} businesses.');
+}
+
 import 'dart:async';
 
 // Step 1: Create the Listing class
